@@ -1,0 +1,138 @@
+{
+  "domain": {
+    "name": "Сервис мобильности",
+    "title": "сервис аренды транспорта: поездки, подписки, корпоративные клиенты",
+    "partner": "внешние сервисы (геозоны и проверка фото, биллинг, кабинет компании)",
+    "service_roles": [
+      "operator"
+    ]
+  },
+  "users": [
+    {
+      "login": "rider_a",
+      "name": "Аня — пользователь, участник пилота",
+      "roles": [
+        "rider"
+      ],
+      "pilot": true
+    },
+    {
+      "login": "rider_b",
+      "name": "Булат — пользователь",
+      "roles": [
+        "rider"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "company_admin",
+      "name": "Карина — администратор компании",
+      "roles": [
+        "company_admin"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "accountant",
+      "name": "Глеб — бухгалтер компании",
+      "roles": [
+        "accountant"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "operator",
+      "name": "Оксана — оператор",
+      "roles": [
+        "operator"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "system",
+      "name": "Система",
+      "roles": [
+        "system"
+      ],
+      "pilot": false
+    }
+  ],
+  "items": [
+    {
+      "id": "SAMPLE-1",
+      "scenario": "sample-request",
+      "owner": "rider_a",
+      "title": "Образец: заявка на справку (в пилоте)",
+      "state": "NEW",
+      "pilot": true,
+      "used": 0,
+      "limit": 1
+    },
+    {
+      "id": "SAMPLE-2",
+      "scenario": "sample-request",
+      "owner": "rider_b",
+      "title": "Образец: заявка на справку (не в пилоте)",
+      "state": "NEW",
+      "pilot": false,
+      "used": 0,
+      "limit": 1
+    },
+    {
+      "id": "TR-101",
+      "scenario": "corporate-trip",
+      "owner": "rider_a",
+      "title": "Поездка во вторник, 14 минут, 320 ₽ — помечена как корпоративная",
+      "state": "MARKED",
+      "pilot": true,
+      "cost": 320
+    },
+    {
+      "id": "TR-102",
+      "scenario": "corporate-trip",
+      "owner": "rider_b",
+      "title": "Поездка в субботу вечером, 27 минут, 540 ₽ — помечена как корпоративная",
+      "state": "MARKED",
+      "pilot": false,
+      "cost": 540
+    },
+    {
+      "id": "FN-201",
+      "scenario": "safe-finish",
+      "owner": "rider_a",
+      "title": "Завершение поездки у метро: фото загружено, GPS-точность 40 м",
+      "state": "FINISH_REQUESTED",
+      "pilot": true,
+      "gps_accuracy_m": 40
+    },
+    {
+      "id": "FN-202",
+      "scenario": "safe-finish",
+      "owner": "rider_b",
+      "title": "Завершение поездки во дворе: фото не загрузилось",
+      "state": "FINISH_REQUESTED",
+      "pilot": false,
+      "gps_accuracy_m": 15
+    },
+    {
+      "id": "SB-301",
+      "scenario": "subscription",
+      "owner": "rider_a",
+      "title": "Подписка «300 минут в месяц», пробный период, карта привязана",
+      "state": "TRIAL",
+      "pilot": true,
+      "minutes_left": 300,
+      "card_linked": true
+    },
+    {
+      "id": "SB-302",
+      "scenario": "subscription",
+      "owner": "rider_b",
+      "title": "Подписка «300 минут в месяц», пробный период, карта не привязана",
+      "state": "TRIAL",
+      "pilot": false,
+      "minutes_left": 300,
+      "card_linked": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Заготовка сценария «Корпоративные поездки» (MOB-01…MOB-04).
+# Образец полностью описанного сценария — scenarios/_sample.yaml.
+scenario: corporate-trip
+title: Корпоративные поездки
+feature_flag: FEATURE_CORPORATE_TRIP        # off | pilot | on
+entity: trip
+# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
+# Подсказка: MARKED → POLICY_CHECK → CORPORATE | PERSONAL | REVIEW
+states: [MARKED, POLICY_CHECK]
+initial: MARKED
+actions:
+  check_policy:                         # готовое действие: не переименовывайте его
+    from: [MARKED]
+    to: POLICY_CHECK
+    roles: [system]
+    calls: company.policy                # обращение к внешней системе
+    on_fail: MARKED               # если она недоступна — остаёмся в этом состоянии
+  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
+  # guard: имя своего правила из app/rules.py
+audit: [check_policy]
+# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
+# в том числе access_denied.
